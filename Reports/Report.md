@@ -23,7 +23,7 @@ Three-page dashboard on the Brazilian E-Commerce Public Dataset by Olist.
 - Review carriers and delivery estimates in AL, MA and SE
 - Launch retention offers to lift repeat purchases
 
-[Read the full report](REPORT.md)
+[Read the full report](/Reports/Report.md)
 
 ## Tools
 Power BI, Power Query, DAX and data modelling
