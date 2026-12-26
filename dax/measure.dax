@@ -1,0 +1,44 @@
+// ===== Date table =====
+Date = ADDCOLUMNS(
+    CALENDAR(DATE(2016,1,1), DATE(2018,12,31)),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM YYYY"),
+    "MonthSort", YEAR([Date]) * 100 + MONTH([Date]))
+
+// ===== Calculated columns (orders table) =====
+is_late = IF(orders[order_delivered_customer_date] > orders[order_estimated_delivery_date], 1, 0)
+
+delivery_days = IF(NOT ISBLANK(orders[order_delivered_customer_date]),
+    DATEDIFF(orders[order_purchase_timestamp], orders[order_delivered_customer_date], DAY))
+
+Delivery Status = IF(orders[is_late] = 1, "Late", "On time")
+
+// ===== Measures =====
+Revenue = CALCULATE(SUM(order_items[price]), orders[order_status] = "delivered")
+
+Orders = CALCULATE(DISTINCTCOUNT(orders[order_id]), orders[order_status] = "delivered",
+    CROSSFILTER(orders[order_id], order_items[order_id], BOTH))
+
+AOV = DIVIDE([Revenue], [Orders])
+
+Avg Review = AVERAGE(reviews[review_score])
+
+Category Review = CALCULATE([Avg Review],
+    CROSSFILTER(orders[order_id], order_items[order_id], BOTH))
+
+Late % = DIVIDE(CALCULATE([Orders], orders[is_late] = 1), [Orders])
+
+Avg Delivery Days = CALCULATE(AVERAGE(orders[delivery_days]), orders[order_status] = "delivered")
+
+Unique Customers = CALCULATE(DISTINCTCOUNT(customers[customer_unique_id]),
+    orders[order_status] = "delivered",
+    CROSSFILTER(orders[order_id], order_items[order_id], BOTH))
+
+// Used on a page filtered to delivered orders
+Repeat % =
+VAR t = ADDCOLUMNS(
+    SUMMARIZE(orders, customers[customer_unique_id]),
+    "n", CALCULATE(COUNTROWS(orders)))
+RETURN DIVIDE(COUNTROWS(FILTER(t, [n] > 1)), COUNTROWS(t))
+
+Sellers Count = DISTINCTCOUNT(order_items[seller_id])
