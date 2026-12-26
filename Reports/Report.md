@@ -3,9 +3,9 @@
 Three-page dashboard on the Brazilian E-Commerce Public Dataset by Olist.
 
 ## Dashboard preview
-![Sales Overview](screenshots/01_sales_overview.png)
-![Delivery & Reviews](screenshots/02_delivery_reviews.png)
-![Customers & Sellers](screenshots/03_customers_sellers.png)
+![Sales Overview](/Screenshots/01_sales_overview.png)
+![Delivery & Reviews](/Screenshots/02_delivery_reviews.png)
+![Customers & Sellers](/Screenshots/03_customers_sellers.png)
 
 ## Pages
 - **Sales Overview:** revenue, orders, average order value, trends, categories and states
